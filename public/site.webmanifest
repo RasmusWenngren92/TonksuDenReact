@@ -1,0 +1,15 @@
+{
+  "name": "Tonksu Den",
+  "short_name": "Tonksu Den",
+  "description": "Authentic Japanese Restaurant in Stockholm",
+  "theme_color": "#b67c57",
+  "background_color": "#ebe1d5",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

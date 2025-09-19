@@ -1,186 +1,950 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap");
+
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  /* Base Color Palette - Japanese/Japandi inspired */
+  --color-deep-charcoal: #2b2620;
+  --color-dark-charcoal: #2f2e2c;
+  --color-charcoal-ink: #343128;
+  --color-muted-brown: #676153;
+  --color-moss-green: #6d7c5b;
+  --color-warm-taupe: #7b7255;
+  --color-soft-clay: #b67c57;
+  --color-rice-paper: #ebe1d5;
+  --color-muted-olive: #8a906c;
+  --color-bamboo-cream: #c0a182;
+  --color-sage-green: #7a8471;
+  --color-warm-ochre: #c4956c;
+  --color-muted-terracotta: #8b6f63;
+
+  /* Semantic color assignments */
+  --color-primary: var(--color-soft-clay);
+  --color-secondary: var(--color-moss-green);
+  --color-background: var(--color-rice-paper);
+  --color-surface: var(--color-charcoal-ink);
+  --color-text-primary: var(--color-deep-charcoal);
+  --color-text-secondary: var(--color-charcoal-ink);
+  --color-text-tertiary: var(--color-warm-taupe);
+  --color-text-muted: var(--color-muted-brown);
+  --color-success: var(--color-sage-green);
+  --color-warning: var(--color-warm-ochre);
+  --color-danger: var(--color-muted-terracotta);
+
+  /* Typography */
+  --font-primary: "Inter", "Noto Sans JP", system-ui, sans-serif;
+  --font-japanese: "Noto Sans JP", system-ui, sans-serif;
+
+  /* Spacing and sizing */
+  --border-radius: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 16px;
+  --transition: all 0.3s ease;
+
+  /* Component sizing */
+  --button-padding: 0.75rem 1.5rem;
+  --input-padding: 0.75rem 1rem;
+
+  /* Border variations */
+  --border-light: rgba(123, 114, 85, 0.2);
+  --border-subtle: rgba(123, 114, 85, 0.1);
+  --border-faint: rgba(123, 114, 85, 0.05);
+
+  /* Surface variations */
+  --surface-hover: rgba(52, 49, 40, 0.05);
+  --surface-overlay: rgba(52, 49, 40, 0.15);
+
+  /* Primary color variations */
+  --primary-subtle: rgba(182, 124, 87, 0.05);
+  --primary-glow: rgba(182, 124, 87, 0.1);
+  --primary-bg: rgba(182, 124, 87, 0.1);
+  --primary-border: rgba(182, 124, 87, 0.2);
+  --primary-focus: rgba(182, 124, 87, 0.25);
+  --primary-shadow: rgba(182, 124, 87, 0.2);
+  --primary-shadow-hover: rgba(182, 124, 87, 0.3);
+
+  /* Secondary color variations */
+  --secondary-bg: rgba(109, 124, 91, 0.05);
+  --secondary-light: rgba(109, 124, 91, 0.1);
+  --secondary-border: rgba(109, 124, 91, 0.2);
+
+  /* Success color variations */
+  --success-bg: rgba(122, 132, 113, 0.1);
+  --success-bg-alt: rgba(122, 132, 113, 0.15);
+  --success-border: rgba(122, 132, 113, 0.2);
+
+  /* Warning color variations */
+  --warning-bg: rgba(196, 149, 108, 0.1);
+  --warning-border: rgba(196, 149, 108, 0.2);
+
+  /* Danger color variations */
+  --danger-bg: rgba(139, 111, 99, 0.1);
+
+  /* Shadow variations */
+  --shadow-soft: rgba(0, 0, 0, 0.05);
+  --shadow-deep: rgba(52, 49, 40, 0.12);
+  --box-shadow: 0 4px 12px var(--surface-overlay);
+  --box-shadow-hover: 0 8px 24px var(--surface-overlay);
+  /* =============================================================================
+     GLASS SYSTEM - JAPANESE AESTHETIC
+     ============================================================================= */
+
+  /* Backdrop Glass */
+  --glass-backdrop: #2b2620cc; /* deep-charcoal at 80% opacity */
+  --glass-backdrop-blur: blur(8px);
+
+  /* Modal Glass with Color Tint */
+  --glass-modal-surface: #343128f0; /* charcoal-ink at 94% opacity */
+  --glass-modal-tint: #6d7c5b0d; /* moss-green at 5% opacity */
+  --glass-modal-border: #ebe1d54d; /* rice-paper at 30% opacity */
+
+  /* Content Sections - Subtle */
+  --glass-content-surface: #ebe1d51a; /* rice-paper at 10% opacity */
+  --glass-content-border: #7b725533; /* warm-taupe at 20% opacity */
+
+  /* Enhanced Glass Effects */
+  --glass-card-surface: #ebe1d526; /* rice-paper at 15% opacity */
+  --glass-card-border: #7b725540; /* warm-taupe at 25% opacity */
+
+  /* Glass Blur Variations */
+  --glass-blur-heavy: blur(16px);
+  --glass-blur-medium: blur(8px);
+  --glass-blur-light: blur(4px);
+  --glass-blur-subtle: blur(2px);
+
+  /* Focus Ring for Glass Elements */
+  --focus-ring: 0 0 0 0.2rem var(--primary-focus);
+}
+/* =============================================================================
+   BASE STYLES 
+   ============================================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  height: 100dvh;
+}
+
+html {
+  font-size: 16px;
   line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
 }
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  font-family: var(--font-primary);
+  font-weight: 400;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-japanese);
   font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+p,
+span,
+div,
+li,
+input,
+textarea,
+select,
+button {
+  font-family: var(--font-primary);
+  color: inherit;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover,
+a:focus {
+  color: #a56c4d;
+  text-decoration: underline;
+}
+
+/* Screen Reader Only Text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sr-only:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0.5rem;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  background: var(--color-primary);
+  color: white;
+}
+
+/* =============================================================================
+   HERO SECTION WITH GLASS EFFECTS
+   ============================================================================= */
+
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--color-rice-paper);
+}
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    var(--color-deep-charcoal) 0%,
+    var(--color-charcoal-ink) 100%
+  );
+  background-image: url("/hero-restaurant.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(43, 38, 32, 0.8) 0%,
+    rgba(52, 49, 40, 0.6) 50%,
+    rgba(43, 38, 32, 0.9) 100%
+  );
+  backdrop-filter: blur(1px);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 800px;
+  padding: 2rem;
+}
+
+.hero-title {
+  font-family: var(--font-japanese);
+  font-size: 4rem;
+  font-weight: 300;
+  margin-bottom: 1rem;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: var(--color-primary);
+  letter-spacing: 1px;
+}
+
+.hero-description {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  margin-bottom: 3rem;
+  opacity: 0.9;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Hero Actions with Glass Effects */
+.hero-actions {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-bottom: 4rem;
+  flex-wrap: wrap;
+}
+
+.hero-btn {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 200px;
+  justify-content: center;
+  text-decoration: none;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+.hero-btn-primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.hero-btn-primary:hover:not(:disabled) {
+  background: #a56c4d;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px var(--primary-shadow-hover);
+}
+
+.hero-btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.hero-btn-secondary {
+  background: var(--glass-content-surface);
+  color: var(--color-rice-paper);
+  border: 2px solid var(--glass-content-border);
+  backdrop-filter: var(--glass-blur-subtle);
+}
+
+.hero-btn-secondary:hover {
+  background: rgba(235, 225, 213, 0.2);
+  border-color: var(--color-primary);
+  color: var(--color-rice-paper);
+  transform: translateY(-2px);
+  backdrop-filter: var(--glass-blur-light);
+}
+
+.btn-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* =============================================================================
+   ABOUT SECTION WITH GLASS CARDS
+   ============================================================================= */
+
+.about-section {
+  padding: 8rem 2rem;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-header {
+  text-align: center;
+  margin-bottom: 6rem;
+}
+
+.about-title {
+  font-family: var(--font-japanese);
+  font-size: 3rem;
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+  color: var(--color-deep-charcoal);
+}
+
+.title-accent {
+  color: var(--color-primary);
+  border-bottom: 3px solid var(--color-primary);
+  padding-bottom: 2px;
+}
+
+.about-subtitle {
+  font-size: 1.25rem;
+  color: var(--color-text-secondary);
+  font-weight: 300;
+  font-style: italic;
+}
+
+/* About Content */
+.about-content {
+  margin-bottom: 6rem;
+}
+
+.about-story {
+  max-width: 800px;
+  margin: 0 auto 4rem;
+  text-align: center;
+}
+
+.story-paragraph {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  color: var(--color-text-secondary);
+}
+
+/* Features Grid with Glass Effects */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+  margin-top: 4rem;
+}
+
+.feature-item {
+  text-align: center;
+  padding: 2rem;
+  background: white;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--color-primary),
+    var(--color-secondary)
+  );
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.feature-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--box-shadow-hover);
+}
+
+.feature-item:hover::before {
+  transform: scaleX(1);
+}
+
+.feature-icon {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-primary);
+}
+
+.feature-title {
+  font-family: var(--font-japanese);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--color-deep-charcoal);
+}
+
+.feature-description {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* About Actions with Glass Effects */
+.about-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 3rem;
+}
+
+.action-card {
+  background: white;
+  border: 1px solid var(--border-subtle);
+  padding: 3rem;
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--box-shadow);
+  text-align: center;
+  transition: var(--transition);
+}
+
+.action-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--box-shadow-hover);
+}
+
+.card-title {
+  font-family: var(--font-japanese);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: var(--color-deep-charcoal);
+}
+
+.card-description {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.contact-info {
+  text-align: left;
+  margin-bottom: 2rem;
+}
+
+.contact-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-faint);
+}
+
+.contact-item:last-child {
+  border-bottom: none;
+}
+
+.contact-item strong {
+  color: var(--color-deep-charcoal);
+}
+
+.contact-item a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.contact-item a:hover {
+  text-decoration: underline;
+}
+
+.action-btn {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  width: 100%;
+  background: var(--color-primary);
+  color: white;
+}
+
+.action-btn:hover {
+  background: #a56c4d;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--primary-shadow-hover);
+}
+
+.action-btn.btn-secondary {
+  background: var(--glass-content-surface);
+  border: 2px solid var(--glass-content-border);
+  color: var(--color-text-primary);
+  backdrop-filter: var(--glass-blur-subtle);
+}
+
+.action-btn.btn-secondary:hover {
+  background: rgba(235, 225, 213, 0.2);
+  border-color: var(--color-primary);
+  backdrop-filter: var(--glass-blur-light);
+}
+
+/* =============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================= */
+
+@media (max-width: 768px) {
+  .dates-grid {
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 0.5rem;
   }
-  a:hover {
-    color: #747bff;
+
+  .date-option {
+    padding: 0.75rem 0.25rem;
+    min-height: 70px;
   }
-  button {
-    background-color: #f9f9f9;
+
+  .time-slots-grid {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .time-slot-btn {
+    padding: 0.75rem 0.5rem;
+    min-height: 50px;
+  }
+
+  .booking-progress {
+    gap: 1rem;
+  }
+
+  .progress-step {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+  }
+
+  .booking-progress::before {
+    left: 20%;
+    right: 20%;
+  }
+
+  .booking-summary-card,
+  .booking-context,
+  .confirmation-details-card {
+    padding: 1rem;
+  }
+
+  .summary-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
   }
 }
 
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+@media (max-width: 480px) {
+  .dates-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .time-slots-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .confirmation-title {
+    font-size: 1.5rem;
+  }
+
+  .success-checkmark {
+    width: 60px;
+    height: 60px;
+    font-size: 2rem;
+  }
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+/* =============================================================================
+   ACCESSIBILITY ENHANCEMENTS
+   ============================================================================= */
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .glass-content-surface,
+  .glass-card-surface {
+    background: var(--color-charcoal-ink);
+    border: 2px solid var(--color-rice-paper);
+  }
+
+  .booking-modal {
+    background: var(--color-deep-charcoal);
+    border: 2px solid var(--color-rice-paper);
+  }
 }
 
-@layer base {
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
   * {
-    @apply border-border outline-ring/50;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-  body {
-    @apply bg-background text-foreground;
+
+  .loading-spinner {
+    animation: none;
+    border: 3px solid var(--color-primary);
+  }
+}
+
+/* Focus visible for keyboard navigation */
+.btn:focus-visible,
+.form-control:focus-visible,
+.date-option:focus-visible,
+.time-slot-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* components/booking/DateSelection.css */
+
+/* Mobile-first base styles */
+.date-selection-step {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.japanese-title {
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  color: var(--color-deep-charcoal);
+  text-align: center;
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem; /* Smaller on mobile */
+  line-height: 1.3;
+}
+
+.step-description {
+  text-align: center;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  padding: 0 0.5rem;
+}
+
+.availability-summary {
+  background: linear-gradient(
+    135deg,
+    rgba(109, 124, 91, 0.1),
+    rgba(122, 132, 113, 0.05)
+  );
+  border-left: 4px solid var(--color-secondary);
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.availability-count {
+  font-weight: 600;
+  color: var(--color-secondary);
+  font-size: 1rem;
+}
+
+/* Mobile calendar container */
+.calendar-container {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
+  overflow-x: auto; /* Handle narrow screens */
+}
+
+/* Override MUI calendar for mobile */
+.calendar-container .MuiDateCalendar-root {
+  width: 100%;
+  max-width: 350px;
+  padding: 1rem;
+}
+
+.selection-summary {
+  text-align: center;
+  padding: 0.75rem;
+  background: rgba(182, 124, 87, 0.1);
+  border-radius: 8px;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+
+.restaurant-hours-info {
+  background: rgba(235, 225, 213, 0.7);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-top: 1.5rem;
+  border: 1px solid rgba(123, 114, 85, 0.2);
+}
+
+.restaurant-hours-info h4 {
+  color: var(--color-primary);
+  margin-bottom: 0.75rem;
+  text-align: center;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.hours-grid {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.hour-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(123, 114, 85, 0.1);
+  font-size: 0.85rem;
+}
+
+.hour-item:last-child {
+  border-bottom: none;
+}
+
+.day {
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.time {
+  color: var(--color-success);
+  font-weight: 500;
+}
+
+.time.closed {
+  color: var(--color-danger);
+}
+
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  border-radius: 12px;
+}
+
+.spinner-container {
+  text-align: center;
+  padding: 1rem;
+}
+
+.spinner-container p {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+/* Tablet breakpoint */
+@media (min-width: 768px) {
+  .date-selection-step {
+    max-width: 600px;
+    padding: 1.5rem;
+  }
+
+  .japanese-title {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+  }
+
+  .step-description {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    padding: 0;
+  }
+
+  .availability-summary {
+    padding: 1rem;
+    font-size: 1rem;
+  }
+
+  .availability-count {
+    font-size: 1.1rem;
+  }
+
+  .calendar-container {
+    margin: 2rem 0;
+  }
+
+  .calendar-container .MuiDateCalendar-root {
+    max-width: 400px;
+    padding: 1.5rem;
+  }
+
+  .selection-summary {
+    padding: 1rem;
+    font-size: 1rem;
+  }
+
+  .restaurant-hours-info {
+    padding: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .restaurant-hours-info h4 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .hours-grid {
+    gap: 0.75rem;
+  }
+
+  .hour-item {
+    font-size: 0.9rem;
+  }
+}
+
+/* Desktop breakpoint */
+@media (min-width: 1024px) {
+  .date-selection-step {
+    max-width: 700px;
+    padding: 2rem;
+  }
+
+  .japanese-title {
+    font-size: 1.75rem;
+  }
+
+  .calendar-container .MuiDateCalendar-root {
+    max-width: 450px;
+  }
+
+  .hours-grid {
+    gap: 1rem;
+  }
+
+  .hour-item {
+    font-size: 1rem;
+    padding: 0.75rem 0;
+  }
+}
+
+/* Large desktop */
+@media (min-width: 1200px) {
+  .date-selection-step {
+    max-width: 800px;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  /* Larger touch targets for mobile */
+  .calendar-container .MuiPickersDay-root {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .hour-item {
+    padding: 1rem 0;
+    min-height: 44px;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .spinner {
+    border-width: 1px; /* Thinner borders on retina displays */
   }
 }
