@@ -5,13 +5,13 @@ import BookingModal from "../modal/BookingModal";
 
 function Hero() {
   const [isLoading, setIsLoading] = useState(false);
-  const { openBookingModal } = useModal();
+  const { isOpen, openModal, closeModal } = useModal();
 
   const handleBookingClick = () => {
     setIsLoading(true);
 
     setTimeout(() => {
-      openBookingModal();
+      openModal();
       setIsLoading(false);
     }, 300);
   };
@@ -70,6 +70,7 @@ function Hero() {
             >
               Discover Our Story
             </button>
+            <BookingModal isOpen={isOpen} onClose={closeModal} />
           </div>
         </div>
       </section>

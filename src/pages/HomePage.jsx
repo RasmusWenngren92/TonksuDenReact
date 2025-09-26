@@ -1,30 +1,16 @@
-import { useEffect } from "react";
 import { useModal } from "../hooks/useModal";
 import Hero from "../components/sections/Hero";
 import About from "../components/sections/About";
 import BookingModal from "../components/modal/BookingModal";
-import { BookingProvider } from "../contexts/BookingContext";
 
-function HomePage({ showBookingModal = false }) {
-  const { isBookingOpen, openBookingModal, closeBookingModal } = useModal();
-
-  useEffect(() => {
-    if (showBookingModal) {
-      openBookingModal();
-    }
-  }, [showBookingModal, openBookingModal]);
+export default function HomePage() {
+  const { isOpen, openModal, closeModal } = useModal();
 
   return (
     <>
-      <Hero />
+      <Hero onBookClick={openModal} />
       <About />
-      <BookingProvider>
-        {isBookingOpen && (
-          <BookingModal isOpen={isBookingOpen} onClose={closeBookingModal} />
-        )}
-      </BookingProvider>
+      <BookingModal isOpen={isOpen} onClose={closeModal} />
     </>
   );
 }
-
-export default HomePage;
