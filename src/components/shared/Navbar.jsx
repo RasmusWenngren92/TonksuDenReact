@@ -18,9 +18,7 @@ const Navbar = () => {
 
   return (
     <div className="absolute top-0 left-0 w-full z-10">
-      {/* Navigation (Desktop) */}
       <nav className="container mx-auto flex py-4 px-6 md:px-2 lg:px-20 bg-transparent">
-        {/* Logo*/}
         <a to="/">
           <img
             src={assets.logo2}
