@@ -1,7 +1,5 @@
 import axios from "axios";
 
-// Axios instance with default configuration
-
 const axiosInstance = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || "https://localhost:7210/api/",
   timeout: import.meta.env.VITE_API_TIMEOUT,
@@ -9,26 +7,15 @@ const axiosInstance = axios.create({
     "Content-Type": "application/json",
     Accept: "application/json",
   },
-  withCredentials: true,
 });
 
-axiosInstance.interceptors.request.use(
-  (config) => {
-    // For now, no auth needed for booking endpoints
-
-    // Later you could add: config.headers.Authorization = `Bearer ${token}`;
-
-    console.log(`API Request: ${config.method.toUpperCase()} ${config.url}`);
-
-    return config;
-  },
-
-  (error) => {
-    console.error("Request error:", error);
-
-    return Promise.reject(error);
+axiosInstance.interceptors.request.use((config) => {
+  const token = localStorage.getItem("jwt");
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
   }
-);
+  return config;
+});
 
 // Log global responses and errors
 
@@ -78,7 +65,7 @@ axiosInstance.interceptors.response.use(
         break;
 
       case 502:
-
+        break;
       case 503:
         userMessage = "Service temporarily down. Please try again later.";
 
@@ -103,7 +90,7 @@ axiosInstance.interceptors.response.use(
 
     error.userMessage = userMessage;
 
-    throw error;
+    return Promise.reject(error);
   }
 );
 
