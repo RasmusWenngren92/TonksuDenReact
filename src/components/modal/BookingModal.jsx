@@ -1,99 +1,97 @@
-import { useEffect, useRef } from "react";
+import { Dialog, DialogContent, Box, Fade } from "@mui/material";
+import { useState } from "react";
+import StepGuests from "../booking/StepGuests";
+import StepDates from "../booking/StepDates";
+import StepTimes from "../booking/StepTimes";
+import StepTables from "../booking/StepTables";
+import StepCustomer from "../booking/StepCustomer";
+import StepConfirmation from "../booking/StepConfirmation";
+import Stepper from "../shared/Stepper";
+import StepSuccess from "../booking/StepSuccess";
+import { useBooking } from "../../contexts/BookingContext";
+import OperatingInfo from "../shared/OperatingInfo";
 
-import { createPortal } from "react-dom";
+export default function BookingModal({ isOpen, onClose }) {
+  const { state, dispatch } = useBooking();
+  const [isClosing, setIsClosing] = useState(false);
 
-import { FocusTrap } from "focus-trap-react";
-
-import BookingFlow from "../booking/BookingFlow";
-
-function BookingModal({ isOpen, onClose }) {
-  const modalRef = useRef(null);
-
-  const previouseActiveElement = useRef(null);
-
-  // useEffect(() => {
-  //   if (isOpen) {
-  //     previouseActiveElement.current = document.activeElement;
-
-  //     document.body.style.overflow = "hidden";
-
-  //     const announcement = document.createElement("div");
-
-  //     announcement.setAttribute("aria-live", "polite");
-
-  //     announcement.setAttribute("aria-atomic", "true");
-
-  //     announcement.textContent = "Booking dialog opened";
-
-  //     document.body.appendChild(announcement);
-
-  //     setTimeout(() => {
-  //       document.removeChild(announcement);
-  //     }, 1000);
-  //   }
-
-  //   return () => {
-  //     document.body.style.overflow = "auto";
-
-  //     if (previouseActiveElement.current) {
-  //       previouseActiveElement.current.focus();
-  //     }
-  //   };
-  // }, [isOpen]);
-
-  // useEffect(() => {
-  //   const handleEscape = (event) => {
-  //     if (event.key == "Escape" && isOpen) {
-  //       onClose();
-  //     }
-  //   };
-
-  //   document.addEventListener("keydown", handleEscape);
-
-  //   return () => document.removeEventListener("keydown", handleEscape);
-  // }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
-
-  const handleBackdropClick = (event) => {
-    // WCAG 2.1: Users might click backdrop accidentally during form entry
-
-    if (event.target === event.currentTarget) {
-      // Let's NOT close on backdrop click for accessibility
-
-      console.log("Backdrop clicked - not closing for accessibility");
+  const renderStep = () => {
+    switch (state.currentStep) {
+      case 0:
+        return <StepGuests />;
+      case 1:
+        return <StepDates />;
+      case 2:
+        return <StepTimes />;
+      case 3:
+        return <StepTables />;
+      case 4:
+        return <StepCustomer />;
+      case 5:
+        return <StepConfirmation />;
+      case 6:
+        return <StepSuccess onClose={handleModalClose} />;
+      default:
+        return <StepGuests />;
     }
   };
+  const handleModalClose = () => {
+    setIsClosing(true);
+    onClose();
+  };
 
-  return createPortal(
-    <FocusTrap>
-      <div
-        className="modal-backdrop"
-        onClick={handleBackdropClick}
-        role="presentation"
+  return (
+    <Dialog
+      open={isOpen}
+      onClose={handleModalClose}
+      fullWidth
+      maxWidth="sm"
+      TransitionComponent={Fade}
+      TransitionProps={{
+        timeout: { enter: 500, exit: 500 },
+        onExited: () => {
+          if (state.currentStep === 6) {
+            dispatch({ type: "RESET_BOOKING_STATE" });
+          }
+          setIsClosing(false);
+        },
+      }}
+      sx={{
+        "& .MuiBackdrop-root": {
+          backgroundColor: "var(--glass-backdrop)",
+          backdropFilter: "var(--glass-backdrop-blur)",
+        },
+        "& .MuiDialog-paper": {
+          backgroundColor: "var(--color-background)",
+          maxHeight: "90vh",
+          margin: "1rem",
+          "@media (min-width: 960px)": {
+            maxWidth: "500px",
+          },
+        },
+      }}
+    >
+      <DialogContent
+        sx={{
+          padding: "1.5rem",
+          paddingTop: "2rem",
+          position: "relative",
+          backgroundColor: "var(--color-background)",
+
+          "@media (max-width: 768px)": {
+            padding: "1rem",
+            paddingTop: "1.5rem",
+          },
+        }}
       >
-        <div
-          ref={modalRef}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="booking-modal-title"
-          aria-describedby="booking-modal-description"
-          className="booking-modal japanese-glass-modal"
-        >
-          {/* Screen reader only description */}
-
-          <div id="booking-modal-description" className="sr-only">
-            Complete the booking form to reserve your table at Tonksu Den. Press
-            Escape to close this dialog.
-          </div>
-
-          <BookingFlow onClose={onClose} modalTitleId="booking-modal-title" />
-        </div>
-      </div>
-    </FocusTrap>,
-
-    document.body
+        <Stepper
+          activeStep={state.currentStep}
+          onClose={handleModalClose}
+          showCloseButton={state.currentStep < 6}
+        />
+        {renderStep()}
+        <OperatingInfo />
+      </DialogContent>
+    </Dialog>
   );
 }
-
-export default BookingModal;
